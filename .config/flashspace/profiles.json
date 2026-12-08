@@ -35,6 +35,11 @@
               "bundleIdentifier" : "com.apple.clock",
               "iconPath" : "/System/Applications/Clock.app/Contents/Resources/AppIcon.icns",
               "name" : "Clock"
+            },
+            {
+              "bundleIdentifier" : "md.obsidian",
+              "iconPath" : "/Applications/Obsidian.app/Contents/Resources/icon.icns",
+              "name" : "Obsidian"
             }
           ],
           "assignAppShortcut" : "ctrl+shift+1",
@@ -65,11 +70,6 @@
               "bundleIdentifier" : "com.google.Chrome",
               "iconPath" : "/Applications/Google Chrome.app/Contents/Resources/app.icns",
               "name" : "Google Chrome"
-            },
-            {
-              "bundleIdentifier" : "md.obsidian",
-              "iconPath" : "/Applications/Obsidian.app/Contents/Resources/icon.icns",
-              "name" : "Obsidian"
             },
             {
               "bundleIdentifier" : "com.google.Chrome.app.bllfknnpemffioeamldafefcigbiiojf",
@@ -110,6 +110,16 @@
               "bundleIdentifier" : "com.google.Chrome.app.cinhimbnkkaeohfgghhklpknlkffjgod",
               "iconPath" : "/Users/piotr.konkol/Applications/Chrome Apps.localized/YouTube Music.app/Contents/Resources/app.icns",
               "name" : "YouTube Music"
+            },
+            {
+              "bundleIdentifier" : "com.image-line.flstudio",
+              "iconPath" : "/Applications/FL Studio 2026.app/Contents/Resources/FLIcon.icns",
+              "name" : "FL Studio"
+            },
+            {
+              "bundleIdentifier" : "com.electron.inmusic-software-center",
+              "iconPath" : "/Applications/inMusic Software Center.app/Contents/Resources/electron.icns",
+              "name" : "inMusic Software Center"
             }
           ],
           "assignAppShortcut" : "ctrl+shift+5",

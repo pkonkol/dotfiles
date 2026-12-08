@@ -11,7 +11,7 @@
   "terminal.integrated.fontFamily": "'IoskeleyMonoTerm Nerd Font Mono', 'JetBrainsMono Nerd Font', Menlo",
   "terminal.integrated.fontSize": 14,
   "terminal.integrated.lineHeight": 1.0,
-  "terminal.integrated.defaultProfile.osx": "fish",
+  "terminal.integrated.defaultProfile.osx": "zsh",
   "terminal.integrated.scrollback": 20000,
   "terminal.integrated.cursorStyle": "block",
   "terminal.integrated.cursorBlinking": false,

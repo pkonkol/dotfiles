@@ -195,3 +195,8 @@ ZSH_AUTOSUGGEST_USE_ASYNC=1              # completion liczone w tle, pisanie nie
 source $ZP_AS/zsh-autosuggestions.zsh
 source $ZP_SH/zsh-syntax-highlighting.zsh
 source $ZP_HSS/zsh-history-substring-search.zsh
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/Users/air/.lmstudio/bin"
+# End of LM Studio CLI section
+

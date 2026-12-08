@@ -171,9 +171,6 @@ main() {
     fi
 
     if [[ ${PREPARE_FISH:-0} -eq 1 ]]; then
-        # fish jako powloka logowania
-        grep -qxF "$(command -v fish)" /etc/shells || command -v fish | sudo tee -a /etc/shells
-        chsh -s "$(command -v fish)"
         # fisher — menedzer wtyczek fisha (jeden plik, bez frameworka)
         fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher'
         # bass — uruchamia skrypty bashowe i importuje ich env do fisha
@@ -211,7 +208,7 @@ Usage: $0 [-a] [-b] [-d] [-f] [-m] [-c] [-y]
   -a    Wszystko
   -b    Pakiety Homebrew (to jest jedyne co realnie potrzebne na macOS)
   -d    Pobierane rzeczy (font, tpm, rustup, skille Claude /pk:)
-  -f    Przygotuj fisha (chsh, fisher, bass, cache completions)
+  -f    Przygotuj fisha (fisher, bass, cache completions)
   -m    Zainstaluj przez mise to, co wymaga pinowania wersji (node; terraform opcjonalnie)
   -c    OPCJA DODATKOWA: zbuduj podstawowe narzedzia z cargo
   -y    Podlinkuj dotfiles do \$HOME (dotter, pakiet mac)

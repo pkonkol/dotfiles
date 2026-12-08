@@ -465,3 +465,8 @@ abbr -a '!*' --position anywhere --function _last_args
 
 set -gx BAT_THEME srcery
 
+
+# Added by LM Studio CLI (lms)
+set -gx PATH $PATH /Users/air/.lmstudio/bin
+# End of LM Studio CLI section
+
