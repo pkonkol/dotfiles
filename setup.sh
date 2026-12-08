@@ -49,8 +49,6 @@ main() {
     fi
 
     if [[ ${PREPARE_FISH:-0} -eq 1 ]]; then
-        grep -qxF "$(command -v fish)" /etc/shells || command -v fish | sudo tee -a /etc/shells
-        chsh -s "$(command -v fish)"
         fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher install jorgebucaran/fisher'
         fish -c 'fisher install edc/bass'
         tldr --update || true
@@ -95,7 +93,7 @@ Usage: $0 [-a] [-i] [-d] [-f] [-c] [-u] [-w] [-y]
   -a    Wszystko
   -i    Pakiety apt
   -d    Pobierane rzeczy (fonty, tpm, rustup, mise, uv, dotter)
-  -f    Przygotuj fisha (chsh, fisher, bass, cache completions)
+  -f    Przygotuj fisha (fisher, bass, cache completions)
   -c    Zbuduj podstawowe narzedzia z cargo (zalecane: apt ma stare wersje)
   -u    Zbuduj dodatkowe narzedzia z cargo
   -w    Skonfiguruj UFW
