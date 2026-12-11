@@ -1,12 +1,15 @@
 # LibreChat w Dockerze na natywnej Ollamie: just llm up -> http://localhost:3080
 
+# lokalny stack na 127.0.0.1, wiec stale haslo wystarczy; nadpisanie przez env
+admin_email := env("LIBRECHAT_ADMIN_EMAIL", "admin@local.test")
+admin_password := env("LIBRECHAT_ADMIN_PASSWORD", "librechat")
+
 default:
     @just --justfile {{ source_file() }} --list
 
-# start stacku, sprawdza najpierw, czy Ollama odpowiada
-up: _ollama-reachable
-    docker compose up -d
-    @echo "LibreChat: http://localhost:3080"
+# start stacku; przy pustej bazie zaklada admina (rejestracja w UI jest wylaczona)
+up: _ollama-reachable && _ensure-admin
+    docker compose up -d --wait
 
 down:
     docker compose down
@@ -22,3 +25,14 @@ update:
 [private]
 _ollama-reachable:
     @curl -fsS http://localhost:11434/api/version >/dev/null || { echo "Ollama nie odpowiada na :11434 (wlacz aplikacje albo: brew services start ollama)"; exit 1; }
+
+[private]
+_ensure-admin:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    user_count=$(docker compose exec -T mongodb mongosh --quiet LibreChat --eval 'db.users.countDocuments()')
+    if [[ $user_count -eq 0 ]]; then
+        # pierwszy uzytkownik w bazie dostaje role ADMIN
+        docker compose exec -T api npm run create-user -- "{{ admin_email }}" admin admin "{{ admin_password }}"
+    fi
+    echo "LibreChat: http://localhost:3080  login: {{ admin_email }}"
