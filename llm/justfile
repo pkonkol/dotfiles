@@ -1,0 +1,24 @@
+# LibreChat w Dockerze na natywnej Ollamie: just llm up -> http://localhost:3080
+
+default:
+    @just --justfile {{ source_file() }} --list
+
+# start stacku, sprawdza najpierw, czy Ollama odpowiada
+up: _ollama-reachable
+    docker compose up -d
+    @echo "LibreChat: http://localhost:3080"
+
+down:
+    docker compose down
+
+logs:
+    docker compose logs -f api
+
+# nowe obrazy LibreChat i Mongo
+update:
+    docker compose pull
+    docker compose up -d
+
+[private]
+_ollama-reachable:
+    @curl -fsS http://localhost:11434/api/version >/dev/null || { echo "Ollama nie odpowiada na :11434 (wlacz aplikacje albo: brew services start ollama)"; exit 1; }

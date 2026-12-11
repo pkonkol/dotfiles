@@ -6,6 +6,9 @@ dotter_package := if os() == "macos" { "mac" } else if os() == "android" { "term
 # recepty pk-skills (just pk <recepta>), odpalane w pk-skills/; bez klonu modul jest pomijany
 mod? pk 'pk-skills/justfile'
 
+# LibreChat + Ollama (just llm up / down / logs / update)
+mod llm 'llm/justfile'
+
 default:
     @just --list
 

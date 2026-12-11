@@ -1,0 +1,12 @@
+version: 1.2.0
+
+endpoints:
+  custom:
+    - name: Ollama
+      apiKey: ollama   # Ollama ignoruje klucz, ale LibreChat odrzuca endpoint bez niego
+      baseURL: http://host.docker.internal:11434/v1/
+      models:
+        default: ["orcarouter/Qwen4-35B-A3B-abliterated"]   # gdy fetch nic nie zwroci
+        fetch: true   # lista z `ollama list`, nowe modele bez edycji pliku
+      titleConvo: true
+      titleModel: current_model   # drugi model do tytulow zajalby pamiec obok glownego

@@ -1,0 +1,36 @@
+# Ollama zostaje natywnie na macu: kontener nie dostaje GPU (Metal)
+name: librechat
+
+services:
+  api:
+    image: registry.librechat.ai/librechat-ai/librechat-dev:latest
+    ports:
+      - "127.0.0.1:3080:3080"
+    environment:
+      HOST: 0.0.0.0
+      MONGO_URI: mongodb://mongodb:27017/LibreChat
+      # bez CREDS_*/JWT_* LibreChat generuje je sam i trzyma w wolumenie, wiec nie ma sekretow w repo
+      LIBRECHAT_TEMP_CREDENTIALS_PATH: /app/data/.env.temp
+    volumes:
+      - ./librechat.yaml:/app/librechat.yaml:ro
+      - librechat-data:/app/data
+      - librechat-uploads:/app/uploads
+      - librechat-images:/app/client/public/images
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      - mongodb
+    restart: unless-stopped
+
+  mongodb:
+    image: mongo:8.0.20
+    command: mongod --noauth   # bez portu na hoscie, dostep tylko z sieci compose
+    volumes:
+      - mongodb-data:/data/db
+    restart: unless-stopped
+
+volumes:
+  librechat-data:
+  librechat-uploads:
+  librechat-images:
+  mongodb-data:
