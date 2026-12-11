@@ -11,6 +11,7 @@ services:
       MONGO_URI: mongodb://mongodb:27017/LibreChat
       # bez CREDS_*/JWT_* LibreChat generuje je sam i trzyma w wolumenie, wiec nie ma sekretow w repo
       LIBRECHAT_TEMP_CREDENTIALS_PATH: /app/data/.env.temp
+      ALLOW_REGISTRATION: "true"   # bez .env domyslnie wylaczona; po zalozeniu konta mozna dac "false"
     volumes:
       - ./librechat.yaml:/app/librechat.yaml:ro
       - librechat-data:/app/data
