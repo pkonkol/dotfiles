@@ -199,4 +199,9 @@ source $ZP_HSS/zsh-history-substring-search.zsh
 # Added by LM Studio CLI (lms)
 export PATH="$PATH:/Users/air/.lmstudio/bin"
 # End of LM Studio CLI section
+#
 
+kube_get_all() {                                                                                                 langfuse-web ⎈ k3d-aiboostr-local  12:23:31
+ local namespace="$1"
+ kubectl api-resources --verbs=list --namespaced -o name | xargs -n 1 kubecolor get --show-kind --ignore-not-found -n "$namespace"
+}
